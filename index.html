@@ -3092,12 +3092,29 @@ function renderProjects(projects) {
   displayProjects(activeFilter === 'all' ? allProjects : allProjects.filter(p => p.category === activeFilter));
 }
 
+// Standalone edits shown only in the reels gallery.
+const portfolioReels = [
+  ['Que Bella', 1, 'que-bella-koreanskie'],
+  ['Grooming', 1, 'grooming-pomeranian'],
+  ['Que Bella', 2, 'que-bella-plan'],
+  ['Que Bella', 3, 'que-bella-zabiegi'],
+  ['Que Bella', 4, 'que-bella-siedzacy-tryb-zycia'],
+  ['Que Bella', 5, 'que-bella-endermologia'],
+  ['Grooming', 2, 'grooming-wizyta'],
+  ['Que Bella', 6, 'que-bella-mezoterapia']
+].map(([client, number, name]) => ({
+  client, number,
+  src: `assets/media/${name}.mp4`,
+  poster: `assets/media/${name}.jpg`
+}));
+
 function collectReels() {
-  return allProjects.flatMap(p => {
+  const projectReels = allProjects.flatMap(p => {
     const clips = (p.reels || []).map((src,i) => ({src, poster:p.reelPosters?.[i]}));
     if (p.reel) clips.push({src:p.reel});
     return clips.map((clip,i) => ({...clip, client:p.client || p.title, number:i+1}));
   }).sort((a,b) => a.number - b.number);
+  return [...portfolioReels, ...projectReels];
 }
 
 function displayReels(grid) {
